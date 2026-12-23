@@ -274,12 +274,15 @@ layout {
 // See the binds section below for more spawn examples.
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
-// spawn-at-startup "waybar"
+   spawn-at-startup "waybar"
    spawn-sh-at-startup "GSK_RENDERER=cairo swayosd-server"
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
    spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'systemctl suspend' before-sleep 'swaylock -f'"
    spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/sienna/dotfiles/wallpaper-dark.png"
+   spawn-sh-at-startup "sleep 2; kitten panel --edge=background -o background_opacity=0 neo --color=purple --charset=runic --defaultbg --fps=20 -d 0.4"
+   spawn-sh-at-startup "sleep 2; ~/tools/dashboard/open.sh"
+   spawn-sh-at-startup "wl-clip-persist --clipboard both"
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
     // skip-at-startup
@@ -290,7 +293,7 @@ hotkey-overlay {
 // Additionally, clients will be informed that they are tiled, removing some client-side rounded corners.
 // This option will also fix border/focus ring drawing behind some semitransparent windows.
 // After enabling or disabling this, you need to restart the apps for this to take effect.
-// prefer-no-csd
+  prefer-no-csd
 
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
@@ -351,6 +354,29 @@ window-rule {
 /-window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
+}
+
+window-rule {
+    match title="dash-fastfetch"
+    default-column-width { proportion 1.0; }
+}
+
+window-rule {
+    match title="dash-btop"
+    default-column-width { fixed 900; }
+    default-window-height { fixed 300; }
+    open-floating true
+    default-floating-position x=20 y=572 relative-to="top-left"
+    open-focused false
+}
+
+window-rule {
+    match title="dash-cava"
+    default-column-width { fixed 502; }
+    default-window-height { fixed 842; }
+    open-floating true
+    default-floating-position x=940 y=52 relative-to="bottom-left"
+    open-focused false;
 }
 
 binds {
@@ -433,7 +459,6 @@ XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-client" "--brightn
     // Mod+K     { focus-window-or-workspace-up; }
     // Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
     // Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
-
     Mod+Home { focus-column-first; }
     Mod+End  { focus-column-last; }
     Mod+Ctrl+Home { move-column-to-first; }
@@ -651,4 +676,10 @@ window-rule {
     background-effect {
         blur true
     }
+} 
+window-rule {
+    match title="size-test"
+    open-floating true
 }
+
+

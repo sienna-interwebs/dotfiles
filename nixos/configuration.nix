@@ -33,7 +33,6 @@
   ghostty
   fuzzel
   waybar
-  python3
   gcc
   swayosd
   playerctl
@@ -57,7 +56,22 @@
   swaylock
   swayidle
   swaybg
+  bottom
+  cava
+  neo
+  kitty
+  spotify-player
+  (python3.withPackages (ps: [ ps.pygobject3 ]))
+  gtk-layer-shell
+  gtk3
+  gtk4-layer-shell
+  grim 
+  slurp
+  xdotool
+  wl-clip-persist
+
   ];
+
   programs.niri.enable = true;
   programs.firefox.enable = true;
   services.greetd = { 
@@ -197,5 +211,17 @@
   services.blueman.enable = true;
   security.pam.services.swaylock = {}; 
   services.logind.settings.Login.HandleLidSwitch = "ignore";
+  nixpkgs.config.allowUnfree = true;
+
+  environment.sessionVariables.MOZ_GMP_PATH =
+    "${pkgs.widevine-cdm}/gmp-widevinecdm/system-installed";
+
+  programs.firefox.preferences = {
+    "media.eme.enabled" = true;
+    "media.gmp-widevinecdm.enabled" = true;
+    "media.gmp-widevinecdm.visible" = true;
+    "media.gmp-widevinecdm.version" = "system-installed";
+    "media.gmp-widevinecdm.autoupdate" = false;
+  };
 }
 
