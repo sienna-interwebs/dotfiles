@@ -53,7 +53,10 @@
         notify-send "Headphones"
       fi
     '')
-
+  wl-clipboard
+  swaylock
+  swayidle
+  swaybg
   ];
   programs.niri.enable = true;
   programs.firefox.enable = true;
@@ -192,6 +195,7 @@
   };
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
-
+  security.pam.services.swaylock = {}; 
+  services.logind.settings.Login.HandleLidSwitch = "ignore";
 }
 
