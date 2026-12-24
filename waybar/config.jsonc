@@ -1,0 +1,45 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "modules-left": ["niri/workspaces", "niri/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["custom/nightlight", "pulseaudio", "bluetooth", "network", "battery", "tray"],
+
+    "niri/workspaces": {},
+    "niri/window": {
+        "max-length": 50
+    },
+    "custom/nightlight": {
+        "format": "󰖔",
+        "tooltip-format": "Night light",
+        "on-click": "~/tools/nightlight/toggle.sh"
+    },
+    "clock": {
+        "format": "{:%H:%M  %a %b %d}"
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-icons": { "default": ["", "", ""] },
+        "on-click": "pavucontrol"
+    },
+    "bluetooth": {
+        "format": "",
+        "format-connected": " {device_alias}",
+        "on-click": "blueman-manager"
+    },
+    "network": {
+        "format-wifi": " {essid}",
+        "format-disconnected": "󰤭 disconnected",
+        "on-click": "ghostty -e nmtui"
+    },
+    "battery": {
+        "states": { "warning": 25, "critical": 10 },
+        "format-charging": " {capacity}%",
+        "format": "{icon} {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "tray": {
+        "spacing": 10
+    }
+}

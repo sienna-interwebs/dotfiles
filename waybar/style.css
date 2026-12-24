@@ -1,0 +1,51 @@
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #0b0910;
+    color: #e8e6e3;
+    border-bottom: 2px solid #7b5ea7;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    background: transparent;
+    color: #e8e6e3;
+}
+
+#workspaces button.active {
+    color: #b9a3e3;
+    border-bottom: 2px solid #b9a3e3;
+}
+
+#window,
+#custom-nightlight,
+#clock,
+#pulseaudio,
+#bluetooth,
+#network,
+#battery,
+#tray {
+    padding: 0 12px;
+    color: #e8e6e3;
+}
+
+#clock {
+    color: #b9a3e3;
+    font-weight: bold;
+}
+
+#battery.charging {
+    color: #7b5ea7;
+}
+
+#battery.warning:not(.charging),
+#battery.critical:not(.charging) {
+    color: #e8e6e3;
+    background-color: #2a1845;
+}
